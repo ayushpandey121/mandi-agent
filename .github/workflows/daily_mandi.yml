@@ -1,0 +1,38 @@
+name: Daily Mandi Rate Agent
+
+on:
+  schedule:
+    # Runs every day at 8:00 AM IST (2:30 AM UTC)
+    - cron: '30 2 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Mandi Rate Pipeline
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: python main.py
+
+      - name: Upload PDF and Image Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mandi-Reports
+          path: reports/
+          retention-days: 7
