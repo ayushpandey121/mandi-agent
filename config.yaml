@@ -1,0 +1,91 @@
+# Daily Mandi Rate Agent - Configuration File
+# Modify markets list to add/remove mandis
+
+markets:
+  - name: "Guntur"
+    state: "Andhra Pradesh"
+  - name: "Naharlagun"
+    state: "Arunachal Pradesh"
+  - name: "Jorhat"
+    state: "Assam"
+  - name: "Muzaffarpur"
+    state: "Bihar"
+  - name: "Dhamtari"
+    state: "Chhattisgarh"
+  - name: "Azadpur"
+    state: "Delhi"
+  - name: "Mapusa"
+    state: "Goa"
+  - name: "Unjha"
+    state: "Gujarat"
+  - name: "Karnal"
+    state: "Haryana"
+  - name: "Solan"
+    state: "Himachal Pradesh"
+  - name: "Ranchi"
+    state: "Jharkhand"
+  - name: "Yeshwanthpur"
+    state: "Karnataka"
+  - name: "Vengeri"
+    state: "Kerala"
+  - name: "Indore"
+    state: "Madhya Pradesh"
+  - name: "Vashi"
+    state: "Maharashtra"
+  - name: "Imphal"
+    state: "Manipur"
+  - name: "Nongpoh"
+    state: "Meghalaya"
+  - name: "Aizawl"
+    state: "Mizoram"
+  - name: "Dimapur"
+    state: "Nagaland"
+  - name: "Cuttack"
+    state: "Odisha"
+  - name: "Khanna"
+    state: "Punjab"
+  - name: "Kota"
+    state: "Rajasthan"
+  - name: "Gangtok"
+    state: "Sikkim"
+  - name: "Koyambedu"
+    state: "Tamil Nadu"
+  - name: "Bowenpally"
+    state: "Telangana"
+  - name: "Agartala"
+    state: "Tripura"
+  - name: "Kanpur"
+    state: "Uttar Pradesh"
+  - name: "Haldwani"
+    state: "Uttarakhand"
+  - name: "Koley"
+    state: "West Bengal"
+
+# API Settings
+api:
+  base_url: "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+  format: "json"
+  limit: 500          # Records per request
+  offset: 0
+
+# Report Settings
+report:
+  title: "Daily Mandi Rate Report"
+  subtitle: "Agricultural Market Prices (AGMARKNET)"
+  currency: "INR (₹ per Quintal)"
+  pdf_page_size: "A4"
+  image_width: 800
+  image_height_per_row: 38
+  image_header_height: 200
+
+# Scheduling (cron format: minute hour day month weekday)
+schedule:
+  cron: "0 8 * * *"   # Runs every day at 8:00 AM
+  timezone: "Asia/Kolkata"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/mandi_agent.log"
+  max_size_mb: 10
+  backup_count: 5
