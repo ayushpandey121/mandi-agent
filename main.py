@@ -93,6 +93,38 @@ def run_pipeline(config: dict) -> dict:
             len(df),
             df["market"].nunique(),
         )
+
+        # Translate DataFrame values to bilingual Hindi (English) format if requested
+        lang = config.get("report", {}).get("language", "en")
+        if lang == "hi":
+            logger.info("Translating report data to bilingual Hindi (English)...")
+            from translation_utils import translate_batch
+            
+            # Only translate commodity, variety, and unit columns.
+            # Market names and state names are proper nouns that should NOT be translated.
+            cols_to_translate = ["commodity", "variety", "unit_of_arrivals", "unit_of_price"]
+            
+            # Gather all unique values across target columns to batch translate
+            all_unique_vals = set()
+            for col in cols_to_translate:
+                if col in df.columns:
+                    all_unique_vals.update(df[col].dropna().unique())
+            
+            translated_map = translate_batch(list(all_unique_vals))
+            
+            # Map columns to bilingual format
+            for col in cols_to_translate:
+                if col in df.columns:
+                    def make_bilingual(val):
+                        if not val:
+                            return val
+                        val_str = str(val).strip()
+                        hindi = translated_map.get(val_str, val_str)
+                        if hindi.lower() == val_str.lower() or val_str.isdigit():
+                            return val_str
+                        return f"{hindi} ({val_str})"
+                    
+                    df[col] = df[col].map(make_bilingual)
     except Exception as exc:
         logger.error("Fatal error during data fetch: %s", exc, exc_info=True)
         return result
